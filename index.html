@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="『コンピュータに解けない問題はあるのか？ ― 動かして学ぶ P・NP・量子計算』（森 俊夫）。高校数学程度・プログラミング未経験から P・NP・還元・NP完全・Grover・BQP・現実の損益分岐点までをPython実験の数値で学ぶ全111ページの入門書。PDFとPython実験コードを無料公開。">
+  <meta name="theme-color" content="#1B365D">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="コンピュータに解けない問題はあるのか？ | 動かして学ぶ P・NP・量子計算">
+  <meta property="og:description" content="トランプ8枚の並べ替え実験から、P・NP・量子計算（BQP）・「理論上速い ≠ 現実に速い」の損益分岐点まで。全111ページの日本語PDFとPython実験コードを公開。">
+  <meta property="og:url" content="https://forest1040.github.io/intro-computational-complexity/">
+  <link rel="canonical" href="https://forest1040.github.io/intro-computational-complexity/">
+  <title>コンピュータに解けない問題はあるのか？ | 動かして学ぶ P・NP・量子計算</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main">本文へ移動</a>
+  <header class="site-header wrap">
+    <a class="brand" href="./" aria-label="動かして学ぶ計算量クラス Entry ホーム"><span class="mark" aria-hidden="true">P</span> COMPLEXITY / ENTRY GUIDE</a>
+    <nav aria-label="メインナビゲーション">
+      <a href="#parts">3部構成</a>
+      <a href="#contents">目次</a>
+      <a href="#python">Python再現</a>
+      <a href="https://github.com/forest1040/intro-computational-complexity">GitHub ↗</a>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="hero wrap" aria-labelledby="title">
+      <div class="hero-copy">
+        <p class="eyebrow">MOVING COMPLEXITY CLASSES — ENTRY</p>
+        <h1 id="title">コンピュータに解けない<br><span>問題はあるのか？</span></h1>
+        <p class="subtitle">動かして学ぶ P・NP・量子計算</p>
+        <p class="intro">「答え合わせが簡単なら、解くのも簡単なのか？」「量子コンピュータなら難しいパズルも一瞬で解けるのか？」<br>高校数学程度・プログラミング未経験から、トランプ 8 枚の実験と数値表・グラフを手がかりに P・NP・BQP・損益分岐点までを一直線にたどる入門書です。</p>
+        <div class="actions">
+          <a class="button primary" href="intro-complexity.pdf">PDFを読む <span aria-hidden="true">↗</span></a>
+          <a class="button secondary" href="intro-complexity.pdf" download>ダウンロード <span aria-hidden="true">↓</span></a>
+          <a class="button ghost" href="https://github.com/forest1040/intro-computational-complexity/releases">Releases <span aria-hidden="true">↗</span></a>
+        </div>
+        <p class="file-info">日本語 / 全111ページ（前付 6 頁＋本文・付録 pp. 1–105）/ PDF 約 1.64 MiB<br>改訂β版（<code>v0.1.0-beta</code> · 2026年12月） · Python 3.12.13 実験・テストコード同梱</p>
+      </div>
+      <div class="book-area" aria-hidden="true">
+        <div class="book">
+          <div class="book-top">MOVING COMPLEXITY CLASSES<br>ENTRY EDITION · v0.1.0-beta</div>
+          <div class="book-title">コンピュータに<br>解けない問題は<br>あるのか？</div>
+          <div class="venn">
+            <span class="circle np"><b>NP</b></span>
+            <span class="circle bqp"><b>BQP</b></span>
+            <span class="circle p"><b>P</b></span>
+          </div>
+          <div class="book-bottom">動かして学ぶ P・NP・量子計算<span>森 俊夫 / Python 実験コード公開</span></div>
+        </div>
+        <p class="book-caption">RUN → MEASURE → NAME &amp; DEFINE → APPLY</p>
+      </div>
+    </section>
+
+    <section class="highlights wrap" aria-labelledby="highlights-title">
+      <div class="section-heading">
+        <p class="eyebrow">DESIGN PHILOSOPHY</p>
+        <h2 id="highlights-title">初めて計算量に触れる人のための設計</h2>
+        <p>まず身近な具体例を動かし、数字の違いを確かめてから、必要な名前と記号をあとから添える「意味 → 記号」の順で構成しています。</p>
+      </div>
+      <dl class="highlight-list">
+        <div>
+          <dt>前提は高校数学まで・コード未経験可</dt>
+          <dd>線形代数・量子力学の予備知識は不要です。登場する Python ミニコードも数行にとどめ、「コードを読まずに数字とグラフだけでも通読できる」構成にしています。</dd>
+        </div>
+        <div>
+          <dt>本文（約 6 割）＋ ★発展節（約 4 割）の二層構造</dt>
+          <dd>本文だけを一本道で読み切れるほか、各章末の「★ もう少し正確に知りたい人へ（読み飛ばし可）」で Big-O・擬多項式・証人・Shor の周期復元などの厳密な定義へ橋渡しします。</dd>
+        </div>
+        <div>
+          <dt>具体例が切れないストーリー</dt>
+          <dd>トランプ → 教室 → リュック → 名簿 → 地図 → 翻訳 → ボス問題 → P=NP → 波 → 量子 → 東京・大阪と、第 1 章から最終章まで身近なたとえと実測数値が繋がります。</dd>
+        </div>
+        <div>
+          <dt>公開 Python 実験で全 13 図を再生成可能</dt>
+          <dd>本書に掲載した 13 枚の PDF 図と実測表はすべて同梱の Python 実験スクリプトで生成しています。<code>uv sync --locked</code> だけで同じテストと計測を手元で再現できます。</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="parts" id="parts" aria-labelledby="parts-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="eyebrow">THREE PARTS</p>
+          <h2 id="parts-title">3 部構成・一本道のストーリー</h2>
+          <p>「測る」から始まり、「解く vs 確かめる」を経て、「量子計算と現実の速さ」までを一気につなぎます。</p>
+        </div>
+        <div class="part-grid">
+          <article>
+            <span class="number">01 / PART I · CH. 1–4</span>
+            <h3>まずは動かして測ってみよう</h3>
+            <p class="task">手順数・倍増・指数爆発・損益分岐点</p>
+            <p>8 枚〜32 枚のトランプ並べ替え逆転から始まり、倍増実験で Big-O を掴み、0-1 ナップサックの指数爆発と辞書前処理の損益分岐点を測ります。</p>
+          </article>
+          <article>
+            <span class="number">02 / PART II · CH. 5–9</span>
+            <h3>「解く」と「確かめる」</h3>
+            <p class="task">P・NP・速い翻訳（還元）・NP 完全</p>
+            <p>Yes/No 問題の考え方から P を定義し、地図 3 色塗りで NP を捉えた上で、還元による難しさの連鎖（NP 完全）と P = NP 問題の意味に迫ります。</p>
+          </article>
+          <article>
+            <span class="number">03 / PART III · CH. 10–12</span>
+            <h3>量子計算と実用性</h3>
+            <p class="task">Grover・BQP vs NP・理論と現実</p>
+            <p>波の打ち消し合いと Grover 探索、Shor の周期発見による BQP vs NP の地図を学び、東京→大阪の総時間比較で「理論上速い ≠ 現実に速い」を判断します。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="contents wrap" id="contents" aria-labelledby="contents-title">
+      <div class="contents-intro">
+        <p class="eyebrow">INSIDE THE BOOK</p>
+        <h2 id="contents-title">第 1 章から<br>付録 C までの目次</h2>
+        <p>各項目をクリックすると、対応する章の PDF ページに直接ジャンプします。</p>
+        <p>第 I〜III 部の末尾には重要ポイントを絞った「絶対に覚えてほしい 5 項目」、各章末には基本 2 問＋発展 1 問の演習を配置しています。</p>
+        <a class="button secondary" href="intro-complexity.pdf#page=4">PDF の目次を開く <span aria-hidden="true">↗</span></a>
+      </div>
+      <ol class="chapters">
+        <li><a href="intro-complexity.pdf#page=8"><span>01</span><div><h3>速さをどう測るか</h3><p>8 枚〜32 枚のトランプ並べ替え対決と実測の逆転</p></div><small>p. 2</small></a></li>
+        <li><a href="intro-complexity.pdf#page=16"><span>02</span><div><h3>増え方に名前を付ける</h3><p>100 人の教室・倍増実験と Big-O 記法</p></div><small>p. 10</small></a></li>
+        <li><a href="intro-complexity.pdf#page=23"><span>03</span><div><h3>指数爆発を体感する</h3><p>遠足のリュック（0-1 ナップサック）と 1 秒・1 分・1 時間の限界</p></div><small>p. 17</small></a></li>
+        <li><a href="intro-complexity.pdf#page=30"><span>04</span><div><h3>下準備は元が取れるか</h3><p>名簿の辞書前処理と損益分岐点</p></div><small>p. 24</small></a></li>
+        <li><a href="intro-complexity.pdf#page=38"><span>05</span><div><h3>P とは何か</h3><p>Yes/No 問題への統一・トラック容量・2 色塗り分け</p></div><small>p. 32</small></a></li>
+        <li><a href="intro-complexity.pdf#page=44"><span>06</span><div><h3>見つけることと確かめること</h3><p>地図 3 色塗りと NP（答え合わせを効率よくできる問題）</p></div><small>p. 38</small></a></li>
+        <li><a href="intro-complexity.pdf#page=52"><span>07</span><div><h3>問題を「速く翻訳」する</h3><p>英語↔日本語のたとえと多項式時間還元の連鎖</p></div><small>p. 46</small></a></li>
+        <li><a href="intro-complexity.pdf#page=58"><span>08</span><div><h3>NP 完全と問題の鎖</h3><p>Cook–Levin（SAT → 3-SAT）とボス問題たちの連鎖</p></div><small>p. 52</small></a></li>
+        <li><a href="intro-complexity.pdf#page=64"><span>09</span><div><h3>答え合わせが簡単なら、解くのも簡単か？</h3><p>P = NP 問題の意味とダンボール詰め 2 近似</p></div><small>p. 58</small></a></li>
+        <li><a href="intro-complexity.pdf#page=72"><span>10</span><div><h3>量子計算で何が変わるか（1）：波の干渉と Grover 探索</h3><p>確率の波の打ち消し合いと「100 万回 → 1,000 回」</p></div><small>p. 66</small></a></li>
+        <li><a href="intro-complexity.pdf#page=82"><span>11</span><div><h3>量子計算で何が変わるか（2）：2 の 100 乗の壁と BQP vs NP</h3><p>Grover の限界・Shor の素因数分解・BQP の予想図</p></div><small>p. 76</small></a></li>
+        <li><a href="intro-complexity.pdf#page=89"><span>12</span><div><h3>理論上速い ≠ 現実に速い</h3><p>東京→大阪の総時間で見る準備・計算・出力と損益分岐点</p></div><small>p. 83</small></a></li>
+        <li><a href="intro-complexity.pdf#page=98"><span>付録A</span><div><h3>本文で使う高校数学ミニ復習＋発展リファレンス</h3><p>指数・対数・両対数グラフ・漸近記法の基本</p></div><small>p. 92</small></a></li>
+        <li><a href="intro-complexity.pdf#page=105"><span>付録B</span><div><h3>Python 実験とミニコードの再現手順</h3><p>uv 環境構築・テスト・全 13 図の生成手順と照合</p></div><small>p. 99</small></a></li>
+        <li><a href="intro-complexity.pdf#page=109"><span>付録C</span><div><h3>完全版「地図」へのナビゲーション</h3><p>空間・乱択・並列・Lean 4 形式検証への道案内</p></div><small>p. 103</small></a></li>
+      </ol>
+    </section>
+
+    <section class="repro wrap" id="python" aria-labelledby="repro-title">
+      <div class="repro-intro">
+        <p class="eyebrow">REPRODUCIBILITY · PYTHON 3.12</p>
+        <h2 id="repro-title">実験と図を手元で再現する</h2>
+        <p>本文のグラフと数値表を作り出す Python 実験スクリプトおよびユニットテスト一式を <a href="https://github.com/forest1040/intro-computational-complexity/tree/main/python"><code>python/</code></a> に収録しています。依存関係は <code>uv.lock</code> で固定済みです。</p>
+        <a class="button secondary" href="https://github.com/forest1040/intro-computational-complexity">コードを見る <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="repro-code">
+        <p class="code-label">1. クローンとユニットテスト全件実行</p>
+        <pre><code>git clone https://github.com/forest1040/intro-computational-complexity.git
+cd intro-computational-complexity/python
+uv sync --locked
+uv run --locked python -m unittest discover -s tests -v</code></pre>
+        <p class="code-label">2. 本書で使用する全 13 枚の PDF 図・CSV データを生成</p>
+        <pre><code>uv run --locked python experiments/foundations.py intro_all
+uv run --locked python experiments/foundations.py lab2
+uv run --locked python experiments/models.py all
+uv run --locked python experiments/structure.py</code></pre>
+      </div>
+    </section>
+
+    <section class="notes wrap" aria-labelledby="notes-title">
+      <div>
+        <p class="eyebrow">LICENSE &amp; FEEDBACK</p>
+        <h2 id="notes-title">ライセンスとフィードバック</h2>
+      </div>
+      <div>
+        <p><strong>ライセンス</strong>：公開リポジトリ内の Python 実験・テストコードおよび本ページの HTML/CSS は <strong>MIT License</strong> で公開しています。書籍 PDF（<code>intro-complexity.pdf</code>）の著作権は著者に留保されます（個人学習および教育機関の授業での無償閲覧は自由に行えますが、無断再配布・ミラーリング・商用転載はご遠慮ください）。</p>
+        <p><strong>誤植・不具合の報告</strong>：説明が分かりにくい箇所、図表の誤り、Python 実験の再現不具合などがありましたら、<a href="https://github.com/forest1040/intro-computational-complexity/issues">GitHub Issues</a> までお知らせください。</p>
+      </div>
+    </section>
+
+    <section class="closing wrap">
+      <div>
+        <p class="eyebrow">START READING</p>
+        <h2>トランプ 8 枚から、P・NP・量子計算へ。</h2>
+        <p>全 3 部 12 章・付録 3 編（111 ページ）を 1 冊の PDF に。</p>
+      </div>
+      <a class="button primary" href="intro-complexity.pdf">PDFを読む <span aria-hidden="true">↗</span></a>
+    </section>
+  </main>
+  <footer class="wrap">
+    <span>© 2026 森 俊夫 — コンピュータに解けない問題はあるのか？（v0.1.0-beta）</span>
+    <div class="footer-links">
+      <a href="https://github.com/forest1040/intro-computational-complexity">公開リポジトリ ↗</a>
+      <a href="https://github.com/forest1040/intro-computational-complexity/releases">Releases ↗</a>
+      <a href="https://github.com/forest1040/intro-computational-complexity/issues">Issues ↗</a>
+    </div>
+  </footer>
+</body>
+</html>

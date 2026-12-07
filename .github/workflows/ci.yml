@@ -1,0 +1,92 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+          cache-dependency-glob: python/uv.lock
+      - name: Install Python dependencies and run unit tests
+        run: |
+          cd python
+          uv sync --locked
+          uv run --locked python -m unittest discover -s tests -v
+      - name: Generate all 13 book figures and verify outputs
+        run: |
+          cd python
+          uv run --locked python experiments/foundations.py intro_all
+          uv run --locked python experiments/foundations.py lab2
+          uv run --locked python experiments/models.py all
+          uv run --locked python experiments/structure.py
+          for fig in \
+            output/foundations/sort_comparisons.pdf \
+            output/foundations/sort_timings.pdf \
+            output/foundations/intro_doubling.pdf \
+            output/foundations/intro_knapsack_growth.pdf \
+            output/foundations/intro_knapsack_budget.pdf \
+            output/foundations/intro_prep.pdf \
+            output/foundations/intro_coloring_verify.pdf \
+            output/foundations/lab2_scaling.pdf \
+            output/models/amplification.pdf \
+            output/models/grover_prob.pdf \
+            output/models/lab4_queries.pdf \
+            output/structure/selection.pdf \
+            output/structure/crossover_sensitivity.pdf; do
+            test -s "$fig"
+          done
+
+  links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Verify relative links in tracked Markdown files
+        run: |
+          python - <<'PY'
+          import re
+          import subprocess
+          from pathlib import Path
+
+          files = subprocess.check_output(
+              ["git", "ls-files", "*.md"], text=True
+          ).splitlines()
+          fence_re = re.compile(r"```.*?```", re.DOTALL)
+          code_re = re.compile(r"`[^`]*`")
+          link_re = re.compile(r"!?\[[^\]]*\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)")
+
+          broken = []
+          for rel_file in files:
+              path = Path(rel_file)
+              text = path.read_text(encoding="utf-8")
+              stripped = code_re.sub("", fence_re.sub("", text))
+              for match in link_re.finditer(stripped):
+                  target = match.group(1).strip()
+                  if target.startswith(("http://", "https://", "mailto:", "#")):
+                      continue
+                  target_path = target.split("#", 1)[0].strip()
+                  if not target_path:
+                      continue
+                  resolved = (path.parent / target_path).resolve()
+                  if not resolved.exists():
+                      broken.append((rel_file, target))
+
+          if broken:
+              for src, dst in broken:
+                  print(f"Broken relative link in {src}: {dst}")
+              raise SystemExit(1)
+          print(f"Checked {len(files)} Markdown files; all relative links exist.")
+          PY
